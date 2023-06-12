@@ -24,36 +24,63 @@ class MainActivity : ComponentActivity() {
             }
         }
         Timber.plant(Timber.DebugTree())
-        askPermissionToBTConnect()
+        requestBTConnectPermission()
     }
 
-    private fun askPermissionToBTConnect() {
-        val permission = ActivityCompat.checkSelfPermission(
-            this@MainActivity,
-            Manifest.permission.BLUETOOTH_CONNECT
-        )
-        Timber.d("Manifest.permission.BLUETOOTH_CONNECT: $permission")
-        if (permission != PackageManager.PERMISSION_GRANTED) {
-            val requestPermissionLauncher =
-                registerForActivityResult(
-                    ActivityResultContracts.RequestPermission()
-                ) { isGranted: Boolean ->
-                    Timber.d("isGranted: $isGranted")
-                    if (isGranted) {
-                        askPermissionToBTScan()
-                    } else {
-                        Toast.makeText(this@MainActivity,
-                            "BLUETOOTH_CONNECT is NOT Granted",
-                            Toast.LENGTH_LONG).show()
+    private fun requestBTConnectPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val permission = ActivityCompat.checkSelfPermission(
+                this@MainActivity,
+                Manifest.permission.BLUETOOTH_CONNECT
+            )
+            Timber.d("Manifest.permission.BLUETOOTH_CONNECT: $permission")
+            if (permission != PackageManager.PERMISSION_GRANTED) {
+                val requestPermissionLauncher =
+                    registerForActivityResult(
+                        ActivityResultContracts.RequestPermission()
+                    ) { isGranted: Boolean ->
+                        Timber.d("isGranted: $isGranted")
+                        if (isGranted) {
+                            requestBTScanPermission()
+                        } else {
+                            Toast.makeText(this@MainActivity,
+                                "BLUETOOTH_CONNECT is NOT Granted",
+                                Toast.LENGTH_LONG).show()
+                        }
                     }
-                }
-            requestPermissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
+                requestPermissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
+            } else {
+                requestBTScanPermission()
+            }
         } else {
-            askPermissionToBTScan()
+            val permission = ActivityCompat.checkSelfPermission(
+                this@MainActivity,
+                Manifest.permission.BLUETOOTH
+            )
+            Timber.d("Manifest.permission.BLUETOOTH_CONNECT: $permission")
+            if (permission != PackageManager.PERMISSION_GRANTED) {
+                val requestPermissionLauncher =
+                    registerForActivityResult(
+                        ActivityResultContracts.RequestPermission()
+                    ) { isGranted: Boolean ->
+                        Timber.d("isGranted: $isGranted")
+                        if (isGranted) {
+                            requestFineLocation()
+                        } else {
+                            Toast.makeText(this@MainActivity,
+                                "BLUETOOTH_CONNECT is NOT Granted",
+                                Toast.LENGTH_LONG).show()
+                        }
+                    }
+                requestPermissionLauncher.launch(Manifest.permission.BLUETOOTH)
+            } else {
+                requestFineLocation()
+            }
         }
     }
 
-    private fun askPermissionToBTScan() {
+    @RequiresApi(Build.VERSION_CODES.S)
+    private fun requestBTScanPermission() {
         val permission = ActivityCompat.checkSelfPermission(
             this@MainActivity,
             Manifest.permission.BLUETOOTH_SCAN
