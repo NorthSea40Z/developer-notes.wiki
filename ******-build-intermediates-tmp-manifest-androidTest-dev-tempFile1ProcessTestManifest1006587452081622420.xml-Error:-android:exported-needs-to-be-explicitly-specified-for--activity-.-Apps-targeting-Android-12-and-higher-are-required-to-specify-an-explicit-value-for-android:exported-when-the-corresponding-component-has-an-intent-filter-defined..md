@@ -1,0 +1,1 @@
+Not sure which library caused this issue but it's solved by simply upgrading all the dependencies in gradle.
