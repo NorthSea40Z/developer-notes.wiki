@@ -66,7 +66,7 @@ class MainActivity : ComponentActivity() {
                 ) { isGranted: Boolean ->
                     Timber.d("isGranted: $isGranted")
                     if (isGranted) {
-                        requestCoarseLocation()
+                        requestFineLocation()
                     } else {
                         Toast.makeText(this@MainActivity,
                             "BLUETOOTH_SCAN is NOT Granted",
@@ -74,32 +74,6 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             requestPermissionLauncher.launch(Manifest.permission.BLUETOOTH_SCAN)
-        } else {
-            requestCoarseLocation()
-        }
-    }
-
-    private fun requestCoarseLocation() {
-        val permission = ActivityCompat.checkSelfPermission(
-            this@MainActivity,
-            Manifest.permission.ACCESS_COARSE_LOCATION
-        )
-        Timber.d("Manifest.permission.ACCESS_COARSE_LOCATION: $permission")
-        if (permission != PackageManager.PERMISSION_GRANTED) {
-            val requestPermissionLauncher =
-                registerForActivityResult(
-                    ActivityResultContracts.RequestPermission()
-                ) { isGranted: Boolean ->
-                    Timber.d("isGranted: $isGranted")
-                    if (isGranted) {
-                        requestFineLocation()
-                    } else {
-                        Toast.makeText(this@MainActivity,
-                            "ACCESS_COARSE_LOCATION is NOT Granted",
-                            Toast.LENGTH_LONG).show()
-                    }
-                }
-            requestPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
         } else {
             requestFineLocation()
         }
