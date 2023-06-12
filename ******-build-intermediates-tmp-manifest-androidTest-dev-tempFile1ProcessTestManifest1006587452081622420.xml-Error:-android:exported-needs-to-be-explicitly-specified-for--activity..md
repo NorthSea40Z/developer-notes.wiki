@@ -1,0 +1,3 @@
+Editing ****** build intermediates tmp manifest androidTest dev tempFile1ProcessTestManifest1006587452081622420.xml Error: android:exported needs to be explicitly specified for activity . Apps targeting Android 12 and higher are required to specify an explicit value for android:exported when the corresponding component has an intent filter defined.
+
+Not sure which library caused this issue but it's solved by simply upgrading all the dependencies in gradle.
