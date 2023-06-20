@@ -1,0 +1,72 @@
+```
+// https://skyyen999.gitbooks.io/-study-design-pattern-in-java/content/singleton.html
+
+// C++:
+
+JNIEnv *mEnv;
+jobject mJobj;
+jmethodID mWrite;
+jmethodID mRead;
+
+JNIEXPORT void JNICALL Java_xxx_registerRWCallback(JNIEnv *env, jobject thiz) {
+    mEnv = env;
+    mJobj = thiz;
+ 
+    // find Java class
+    jcalss jSdkClass =(*env)->GetObjectClass(env,thiz);
+    if (jSdkClass == 0) {
+        LOG("Unable to find class");
+        return;
+    }
+    // find method ID
+    mWrite = (*env)->GetMethodID(env, jSdkClass, "write", "([B)Z");
+
+    mRead = (*env)->GetMethodID(env, jSdkClass, "read", "()[B");
+                                                 
+    // call the method
+    jint ret = (*env)->CallIntMethod(env, thiz, javaCallback,1,1);
+     
+    return ;
+}
+
+void main() {
+
+    // Call write
+    // https://stackoverflow.com/questions/51956276/android-calling-java-method-with-byte-parameter-from-c
+    jbyteArray arr = (*mEnv)->NewByteArray(numBytes)
+    (*mEnv)->SetByteArrayRegion(arr, 0, size, (jbyte *)cArray.data());
+    jboolean result = (*mEnv)->callbooleanmethod(mEnv, mJobj, mWrite, arr);
+    (*mEnv)->DeleteLocalRef(arr)
+
+    // Call reaed
+    // https://stackoverflow.com/questions/54413047/how-to-i-call-string-getbytes-in-jni-i-want-to-get-byte-array-in-jni-but-the
+    jbyteArrat jdata = (*mEnv)->callObjectMethod(mEnv, mJobj, mReaed);
+    jsize num_bytes = (*mEnv)->GetArrayLength(mEnv, jdata);
+    jbyte* elements = (*mEnv)->GetByteArrayElements(mEnv, jdata, NULL);
+    for (int i=0; i<num_bytes; i++) {
+        uint8_t cByte = elements[i];
+        // ...
+    }
+    (*mEnv)->ReleaseByteArrayElements(mEnv, jdata, elements, JNI_ABORT)
+}
+
+
+// Java:
+public class ZsdkJniCallback {
+    private ZsdkJniCallback() {}
+    private static instance = ZsdkJniCallback();
+    public static ZsdkJniCallback getInstance() {
+        return instance;
+    }
+
+    native void registerRWCallback();
+
+    private boolean write(byte[] data) {
+        // todo: implemented by App Team
+    }
+
+    private byte[] read() {
+        // todo: implemented by App Team
+    }
+}
+```
