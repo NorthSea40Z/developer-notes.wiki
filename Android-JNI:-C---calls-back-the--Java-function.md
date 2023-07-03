@@ -1,5 +1,6 @@
 ```
 // https://skyyen999.gitbooks.io/-study-design-pattern-in-java/content/singleton.html
+// https://www.jianshu.com/p/e576c7e1c403
 
 // C++:
 
