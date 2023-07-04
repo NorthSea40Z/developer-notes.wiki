@@ -28,7 +28,7 @@ jobject mJobj;
 jmethodID mWrite;
 jmethodID mRead;
 
-JNIEXPORT void JNICALL Java_xxx_registerRWCallback(JNIEnv *env, jobject thiz) {
+JNIEXPORT void JNICALL Java_com_idtech_ZsdkJniCallback_registerCallbackToJNI(JNIEnv *env, jobject thiz) {
     mEnv = env;
     mJobj = thiz;
  
