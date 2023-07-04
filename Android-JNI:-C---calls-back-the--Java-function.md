@@ -2,8 +2,27 @@
 // https://skyyen999.gitbooks.io/-study-design-pattern-in-java/content/singleton.html
 // https://www.jianshu.com/p/e576c7e1c403
 
-// C++:
+// Java:
+public class ZsdkJniCallback {
+    private static ZsdkJniCallback instance = new ZsdkJniCallback();
+    private ZsdkJniCallback() {
+        registerCallbackToJNI();
+    }
 
+    private boolean write(byte[] data) {
+        // todo: implemented by App Team
+        return false;
+    }
+
+    private byte[] read() {
+        // todo: implemented by App Team
+        return new byte[0];
+    }
+
+    native void registerCallbackToJNI();
+}
+
+// C++:
 JNIEnv *mEnv;
 jobject mJobj;
 jmethodID mWrite;
@@ -31,7 +50,6 @@ JNIEXPORT void JNICALL Java_xxx_registerRWCallback(JNIEnv *env, jobject thiz) {
 }
 
 void main() {
-
     // Call write
     // https://stackoverflow.com/questions/51956276/android-calling-java-method-with-byte-parameter-from-c
     jbyteArray arr = (*mEnv)->NewByteArray(numBytes)
@@ -49,25 +67,5 @@ void main() {
         // ...
     }
     (*mEnv)->ReleaseByteArrayElements(mEnv, jdata, elements, JNI_ABORT)
-}
-
-
-// Java:
-public class ZsdkJniCallback {
-    private ZsdkJniCallback() {}
-    private static instance = ZsdkJniCallback();
-    public static ZsdkJniCallback getInstance() {
-        return instance;
-    }
-
-    native void registerRWCallback();
-
-    private boolean write(byte[] data) {
-        // todo: implemented by App Team
-    }
-
-    private byte[] read() {
-        // todo: implemented by App Team
-    }
 }
 ```
